@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
@@ -29,7 +29,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN_NOMBRE }}
 
       - name: Build Docker image
-        run: docker build -t mariory/pipeline-t02-be:latest -f dockerfile-mariory/Dockerfile .
+        run: docker build -t mariory/pipeline-t02-be:latest -f dockerfile-juan/Dockerfile .
 
       - name: Push Docker image
         run: docker push mariory/pipeline-t02-be:latest
