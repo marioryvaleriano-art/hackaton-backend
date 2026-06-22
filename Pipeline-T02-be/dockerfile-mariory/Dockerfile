@@ -1,15 +1,14 @@
 # ETAPA 1: BUILD
-FROM mariory/maven:3.9-amazoncorretto-25-alpine AS build
+FROM maven:3.9-amazoncorretto-25 AS build
 
 WORKDIR /app
 
-COPY src ./src
+COPY . .
 
 RUN mvn clean package -DskipTests
 
-
 # ETAPA 2: RUN
-FROM mariory/eclipse-temurin:25-jre-alpine
+FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 
